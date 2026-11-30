@@ -10,6 +10,7 @@
     home.file.".config/vim".source = ./config/vim;
     home.file.".config/doom".source = ./config/doom;
     home.file.".local/bin".source = ./local/bin;
+    home.file.".config/htop".source = ./config/htop;
 
     home.sessionPath = [
         "$HOME/.config/emacs/bin"
