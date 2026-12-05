@@ -25,6 +25,7 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
+              extraSpecialArgs = { inherit inputs; };
               users.ramo = import ./home.nix;
               backupFileExtension = "backup";
             };
