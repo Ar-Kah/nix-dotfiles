@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
     home.username = "ramo";
@@ -18,14 +18,17 @@
     ];
 
     imports = [
-        ./imports/zsh.nix # custom shell environment
-        ./imports/python.nix
+      ./imports/zsh.nix
+      ./imports/python.nix
+      inputs.nix-doom-emacs-unstraightened.homeModule
     ];
 
-    # Start emacs on startup
-    services.emacs = {
+    programs.doom-emacs = {
       enable = true;
-      client.enable = true; # Creates emacsclient desktop launchers
+      doomDir = ./config/doom;
+      doomLocalDir = "${config.xdg.dataHome}/nix-doom";
+      # Keep emacs binary available for services.emacs and emacsclient
+      provideEmacs = true;
     };
 
     home.packages = with pkgs; [
