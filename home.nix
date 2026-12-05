@@ -35,7 +35,7 @@
         # --- Doom Emacs Core & Search Tools ---
         ripgrep                   # Fast text searching (used by Doom Vertico/Consult)
         fd                        # Fast file finding (recommended for Doom Projectile/Vertico)
-        emacs
+        # emacs
         gcc                       # Compiler for Tree-Sitter & Emacs native compilation
         nodejs                    # Runtime required by npm-based language servers
 
