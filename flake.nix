@@ -12,7 +12,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, inputs, ... }: {
+  outputs = { self, nixpkgs, home-manager, nix-doom-emacs-unstraightened, ... }@inputs: {
     nixosConfigurations = {
 
       # Laptop
