@@ -172,6 +172,3 @@ of the cursor"
 (setq auto-save-default t) ;; enable autosave
 (setq auto-save-timeout 10) ;; change the default of 30sec => 10sec
 
-(after! magit
-  (map! :map (magit-mode-map magit-status-mode-map)
-        :n "s" #'magit-stage))
