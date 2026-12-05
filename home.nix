@@ -6,7 +6,6 @@
     home.stateVersion = "26.05";
 
     # Create symlinks between nixos-dotfiles and the normal paths
-    home.file.".config/awesome".source = ./config/awesome;
     home.file.".config/vim".source = ./config/vim;
     home.file.".config/doom".source = ./config/doom;
     home.file.".local/bin".source = ./local/bin;
@@ -60,22 +59,7 @@
         google-chrome
         spotify
 
-        # --- AwesomeWM Theme Dependencies ---
-        alsa-utils
-        dmenu
-        librewolf
-        mpc
-        mpd
-        scrot
-        unclutter
-        xbacklight
-        xsel
-        slock
-
-        # --- LaTeX Distribution ---
-        (texlive.combine {
-            inherit (texlive) scheme-medium wrapfig capt-of ulem hyperref;
-        })
+        texliveFull
     ];
     
     programs.git = {
