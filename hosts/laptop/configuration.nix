@@ -89,6 +89,8 @@
     cosmic-ext-applet-minimon
     cosmic-ext-applet-external-monitor-brightness
     discord
+    
+    chatgpt
 
     # Standalone Lua packages (kept without AwesomeWM)
     lua

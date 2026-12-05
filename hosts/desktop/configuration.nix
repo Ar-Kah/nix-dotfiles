@@ -117,6 +117,12 @@
     ];
   };
 
+  nixpkgs.config.allowUnfreePredicate = pkg:
+  builtins.elem (pkgs.lib.getName pkg) [
+    "nordvpn-base"
+    "nordvpn-gui-base"
+  ];
+
   programs.firefox.enable = true;
 
   environment.systemPackages = with pkgs; [
