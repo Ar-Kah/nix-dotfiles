@@ -9,7 +9,7 @@
     # Rime's Jyutping schemas and dictionaries pinned to the Flake inputs.
     home.file =
       let
-        yamlFiles = source: builtins.filterAttrs
+        yamlFiles = source: lib.filterAttrs
           (name: kind: kind == "regular" && lib.hasSuffix ".yaml" name)
           (builtins.readDir source);
         rimeFiles = source:
