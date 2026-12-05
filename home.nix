@@ -30,7 +30,7 @@
       provideEmacs = true;
     };
 
-    home.packages = with pkgs; [
+    home.packages = (with pkgs; [
         # --- Doom Emacs Core & Search Tools ---
         ripgrep                   # Fast text searching (used by Doom Vertico/Consult)
         fd                        # Fast file finding (recommended for Doom Projectile/Vertico)
@@ -60,6 +60,12 @@
         spotify
 
         texliveFull
+
+        # Linux sandbox helper used by Codex CLI.
+        bubblewrap
+    ]) ++ [
+        # Native OpenAI Codex CLI, supplied by the codex-cli-nix Flake input.
+        inputs.codex-cli-nix.packages.${pkgs.system}.default
     ];
     
     programs.git = {

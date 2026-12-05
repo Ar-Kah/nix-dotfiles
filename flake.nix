@@ -10,6 +10,7 @@
     nix-doom-emacs-unstraightened = {
       url = "github:marienz/nix-doom-emacs-unstraightened";
     };
+    codex-cli-nix.url = "github:sadjow/codex-cli-nix";
   };
 
   outputs = { self, nixpkgs, home-manager, nix-doom-emacs-unstraightened, ... }@inputs: {
