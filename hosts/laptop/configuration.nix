@@ -55,6 +55,7 @@
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
+  services.nordvpn.enable = true;
 
   # Enable sound via PipeWire.
   services.pipewire = {
@@ -65,12 +66,18 @@
   # Define a user account.
   users.users.ramo = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ];
+    extraGroups = [ "wheel" "nordvpn" ];
     shell = pkgs.zsh;
     packages = with pkgs; [
       tree
     ];
   };
+
+  nixpkgs.config.allowUnfreePredicate = pkg:
+    builtins.elem (pkgs.lib.getName pkg) [
+      "nordvpn-base"
+      "nordvpn-gui-base"
+    ];
 
   programs.firefox.enable = true;
 
