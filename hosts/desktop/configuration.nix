@@ -82,7 +82,8 @@
     ];
   };
 
-# Enable the COSMIC login manager
+
+  # Enable the COSMIC login manager
   services.displayManager.cosmic-greeter.enable = true;
 
   # Enable the COSMIC desktop environment
@@ -105,11 +106,11 @@
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
-
+  services.nordvpn.enable = true;
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.ramo = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "adbusers" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [ "wheel" "adbusers" "nordvpn" ]; # Enable ‘sudo’ for the user.
     shell = pkgs.zsh;
     packages = with pkgs; [
       tree
@@ -133,8 +134,6 @@
     android-tools
     cosmic-ext-applet-minimon # Cosmic applets
     discord
-    rime-cantonese
-    rime-data
   ];
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono

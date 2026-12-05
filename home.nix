@@ -22,8 +22,6 @@
       inputs.nix-doom-emacs-unstraightened.homeModule
     ];
 
-    services.nordvpn.enable = true;
-
     programs.doom-emacs = {
       enable = true;
       doomDir = ./config/doom;
