@@ -54,6 +54,11 @@
       inputs.nix-doom-emacs-unstraightened.homeModule
     ];
 
+    programs.alacritty = {
+      enable = true;
+      settings.window.opacity = 0.88;
+    };
+
     programs.doom-emacs = {
       enable = true;
       doomDir = ./config/doom;
