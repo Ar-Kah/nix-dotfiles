@@ -172,3 +172,4 @@ of the cursor"
 (setq auto-save-default t) ;; enable autosave
 (setq auto-save-timeout 10) ;; change the default of 30sec => 10sec
 
+(remove-hook! 'doom-first-input-hook #'evil-snipe-mode)
