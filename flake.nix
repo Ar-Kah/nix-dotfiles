@@ -12,7 +12,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }: {
+  outputs = { self, nixpkgs, home-manager, inputs, ... }: {
     nixosConfigurations = {
 
       # Laptop
@@ -43,6 +43,7 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
+              extraSpecialArgs = { inherit inputs; };
               users.ramo = import ./home.nix;
               backupFileExtension = "backup";
             };
