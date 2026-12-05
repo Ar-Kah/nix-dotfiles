@@ -74,6 +74,16 @@
   i18n.defaultLocale = "en_US.UTF-8";
   console.keyMap = "fi";
 
+  # Chinese characters
+  i18n.inputMethod = {
+    enable = true;
+    type = "ibus";
+    ibus.engines = with pkgs.ibus-engines; [
+      rime
+      table
+    ];
+  };
+
 # Enable the COSMIC login manager
   services.displayManager.cosmic-greeter.enable = true;
 

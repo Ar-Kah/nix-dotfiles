@@ -18,7 +18,6 @@
 
     imports = [
       ./imports/zsh.nix
-      ./imports/jyutping.nix
       ./imports/python.nix
       inputs.nix-doom-emacs-unstraightened.homeModule
     ];
