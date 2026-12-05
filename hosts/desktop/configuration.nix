@@ -79,21 +79,6 @@
 
   # Enable the COSMIC desktop environment
   services.desktopManager.cosmic.enable = true;
-  
-  i18n.inputMethod = {
-    enable = true;
-    type = "fcitx5";
-    fcitx5 = {
-      waylandFrontend = false;
-      addons = with pkgs; [
-        qt6Packages.fcitx5-chinese-addons
-        fcitx5-gtk
-        fcitx5-rime
-        rime-data
-      ];
-    };
-  };
-
 
   # Configure keymap in X11
   services.xserver.xkb.layout = "fi";
