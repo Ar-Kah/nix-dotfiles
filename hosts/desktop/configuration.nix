@@ -82,11 +82,6 @@
     ];
   };
 
-  environment.systemPackages = with pkgs; [
-    rime-cantonese
-    rime-data
-  ];
-
 # Enable the COSMIC login manager
   services.displayManager.cosmic-greeter.enable = true;
 
@@ -138,6 +133,8 @@
     android-tools
     cosmic-ext-applet-minimon # Cosmic applets
     discord
+    rime-cantonese
+    rime-data
   ];
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
