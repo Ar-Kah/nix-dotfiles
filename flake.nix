@@ -11,6 +11,14 @@
       url = "github:marienz/nix-doom-emacs-unstraightened";
     };
     codex-cli-nix.url = "github:sadjow/codex-cli-nix";
+    rime-cantonese = {
+      url = "github:rime/rime-cantonese";
+      flake = false;
+    };
+    rime-loengfan = {
+      url = "github:CanCLID/rime-loengfan";
+      flake = false;
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, nix-doom-emacs-unstraightened, ... }@inputs: {

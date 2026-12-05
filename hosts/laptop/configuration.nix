@@ -5,6 +5,7 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ../../imports/printer.nix
+      ../../imports/input-method.nix
     ];
 
   # Use the systemd-boot EFI boot loader.

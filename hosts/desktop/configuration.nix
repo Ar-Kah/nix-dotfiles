@@ -5,6 +5,7 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ../../imports/printer.nix
+      ../../imports/input-method.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -73,15 +74,6 @@
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
   console.keyMap = "fi";
-
-  i18n.inputMethod = {
-    enable = true;
-    type = "ibus";
-    ibus.engines = with pkgs.ibus-engines; [
-      rime
-    ];
-  };
-
 
   # Enable the COSMIC login manager
   services.displayManager.cosmic-greeter.enable = true;

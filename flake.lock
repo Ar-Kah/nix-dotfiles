@@ -195,12 +195,46 @@
         "type": "indirect"
       }
     },
+    "rime-cantonese": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1786614032,
+        "narHash": "sha256-ctyYZQVCd9Sc7oqPmP4lO1Q0TYDQILqt/BRloaEWjPg=",
+        "owner": "rime",
+        "repo": "rime-cantonese",
+        "rev": "259f0e48bba840c3a2e0d117539e96937f3d89bc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rime",
+        "repo": "rime-cantonese",
+        "type": "github"
+      }
+    },
+    "rime-loengfan": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1646317486,
+        "narHash": "sha256-vOqVSwKZ+p5Wc03pRUWxCdWBdxuTe8n4xu2BTbj9/b4=",
+        "owner": "CanCLID",
+        "repo": "rime-loengfan",
+        "rev": "987ac95b02f957e8764a2f45222a4006c188ed50",
+        "type": "github"
+      },
+      "original": {
+        "owner": "CanCLID",
+        "repo": "rime-loengfan",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "codex-cli-nix": "codex-cli-nix",
         "home-manager": "home-manager",
         "nix-doom-emacs-unstraightened": "nix-doom-emacs-unstraightened",
-        "nixpkgs": "nixpkgs_3"
+        "nixpkgs": "nixpkgs_3",
+        "rime-cantonese": "rime-cantonese",
+        "rime-loengfan": "rime-loengfan"
       }
     },
     "systems": {

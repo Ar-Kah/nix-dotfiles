@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 {
     home.username = "ramo";
@@ -10,6 +10,29 @@
     home.file.".config/doom".source = ./config/doom;
     home.file.".local/bin".source = ./local/bin;
     home.file.".config/htop".source = ./config/htop;
+
+    # Keep Rime's Jyutping schemas and dictionaries pinned to the Flake inputs.
+    home.file =
+      let
+        yamlFiles = source: builtins.filterAttrs
+          (name: kind: kind == "regular" && lib.hasSuffix ".yaml" name)
+          (builtins.readDir source);
+        rimeFiles = source:
+          lib.mapAttrs'
+            (name: _: lib.nameValuePair ".config/ibus/rime/${name}" {
+              source = "${source}/${name}";
+            })
+            (yamlFiles source);
+      in
+      (rimeFiles inputs.rime-cantonese)
+      // (rimeFiles inputs.rime-loengfan)
+      // {
+        ".config/ibus/rime/default.custom.yaml".text = ''
+          patch:
+            schema_list:
+              - schema: jyut6ping3
+        '';
+      };
 
     home.sessionPath = [
         "$HOME/.config/emacs/bin"
