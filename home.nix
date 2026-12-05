@@ -5,13 +5,8 @@
     home.homeDirectory = "/home/ramo";
     home.stateVersion = "26.05";
 
-    # Create symlinks between nixos-dotfiles and the normal paths
-    home.file.".config/vim".source = ./config/vim;
-    home.file.".config/doom".source = ./config/doom;
-    home.file.".local/bin".source = ./local/bin;
-    home.file.".config/htop".source = ./config/htop;
-
-    # Keep Rime's Jyutping schemas and dictionaries pinned to the Flake inputs.
+    # Create symlinks between nixos-dotfiles and the normal paths, and keep
+    # Rime's Jyutping schemas and dictionaries pinned to the Flake inputs.
     home.file =
       let
         yamlFiles = source: builtins.filterAttrs
@@ -24,7 +19,13 @@
             })
             (yamlFiles source);
       in
-      (rimeFiles inputs.rime-cantonese)
+      {
+        ".config/vim".source = ./config/vim;
+        ".config/doom".source = ./config/doom;
+        ".local/bin".source = ./local/bin;
+        ".config/htop".source = ./config/htop;
+      }
+      // (rimeFiles inputs.rime-cantonese)
       // (rimeFiles inputs.rime-loengfan)
       // {
         ".config/ibus/rime/default.custom.yaml".text = ''
