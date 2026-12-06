@@ -1,128 +1,128 @@
 { config, lib, pkgs, inputs, ... }:
 
 {
-    home.username = "ramo";
-    home.homeDirectory = "/home/ramo";
-    home.stateVersion = "26.05";
+  home.username = "ramo";
+  home.homeDirectory = "/home/ramo";
+  home.stateVersion = "26.05";
 
-    # Create symlinks between nixos-dotfiles and the normal paths, and keep
-    # Rime's Jyutping schemas and dictionaries pinned to the Flake inputs.
-    home.file =
-      let
-        yamlFiles = source: lib.filterAttrs
-          (name: kind: kind == "regular" && lib.hasSuffix ".yaml" name)
-          (builtins.readDir source);
-        rimeFiles = source:
-          lib.mapAttrs'
-            (name: _: lib.nameValuePair ".config/ibus/rime/${name}" {
-              source = "${source}/${name}";
-            })
-            (yamlFiles source);
-      in
-      {
-        ".config/vim".source = ./config/vim;
-        ".config/doom".source = ./config/doom;
-        ".local/bin".source = ./local/bin;
-        ".config/htop".source = ./config/htop;
+  # Create symlinks between nixos-dotfiles and the normal paths, and keep
+  # Rime's Jyutping schemas and dictionaries pinned to the Flake inputs.
+  home.file =
+    let
+      yamlFiles = source: lib.filterAttrs
+        (name: kind: kind == "regular" && lib.hasSuffix ".yaml" name)
+        (builtins.readDir source);
+      rimeFiles = source:
+      lib.mapAttrs'
+        (name: _: lib.nameValuePair ".config/ibus/rime/${name}" {
+          source = "${source}/${name}";
+        })
+        (yamlFiles source);
+    in
+    {
+      ".config/vim".source = ./config/vim;
+      ".config/doom".source = ./config/doom;
+      ".local/bin".source = ./local/bin;
+      ".config/htop".source = ./config/htop;
 
-        # Autostartup applications
-        # IBus started with its Wayland frontend instead.
-        ".config/autostart/ibus-daemon.desktop".text = ''
-          [Desktop Entry]
+      # Autostartup applications
+      # IBus started with its Wayland frontend instead.
+      ".config/autostart/ibus-daemon.desktop".text = ''
+        [Desktop Entry]
           Name=IBus Wayland
           Type=Application
           Exec=ibus start --type=wayland
-        '';
+      '';
 
-        # Doom Emacs daemon startup
-        ".config/autostart/doom-emacs-daemon.desktop".text = ''
-          [Desktop Entry]
+      # Doom Emacs daemon startup
+      ".config/autostart/doom-emacs-daemon.desktop".text = ''
+        [Desktop Entry]
           Name=Doom Emacs Daemon
           Type=Application
           Exec=${config.home.homeDirectory}/.config/emacs/bin/doom run --daemon
-        '';
+      '';
         
-      }
-      // (rimeFiles inputs.rime-cantonese)
-      // (rimeFiles inputs.rime-loengfan)
-      // {
-        ".config/ibus/rime/default.custom.yaml".text = ''
-          patch:
+    }
+    // (rimeFiles inputs.rime-cantonese)
+    // (rimeFiles inputs.rime-loengfan)
+    // {
+      ".config/ibus/rime/default.custom.yaml".text = ''
+        patch:
             schema_list:
               - schema: jyut6ping3
-        '';
-      };
-
-    home.sessionPath = [
-        "$HOME/.config/emacs/bin"
-        "$HOME/.local/bin"
-    ];
-
-    imports = [
-      ./imports/zsh.nix
-      ./imports/python.nix
-      inputs.nix-doom-emacs-unstraightened.homeModule
-    ];
-
-    programs.alacritty = {
-      enable = true;
-      settings.window.opacity = 0.88;
+      '';
     };
 
-    programs.doom-emacs = {
-      enable = true;
-      doomDir = ./config/doom;
-      doomLocalDir = "${config.xdg.dataHome}/nix-doom";
-      # Keep emacs binary available for services.emacs and emacsclient
-      provideEmacs = true;
-    };
+  home.sessionPath = [
+    "$HOME/.config/emacs/bin"
+    "$HOME/.local/bin"
+  ];
 
-    home.packages = (with pkgs; [
-        # --- Doom Emacs Core & Search Tools ---
-        ripgrep                   # Fast text searching (used by Doom Vertico/Consult)
-        fd                        # Fast file finding (recommended for Doom Projectile/Vertico)
-        # emacs
-        gcc                       # Compiler for Tree-Sitter & Emacs native compilation
-        nodejs                    # Runtime required by npm-based language servers
+  imports = [
+    ./imports/zsh.nix
+    ./imports/python.nix
+    inputs.nix-doom-emacs-unstraightened.homeModule
+  ];
 
-        # --- Language Servers (LSP) & Formatters for Doom Emacs ---
-        pyright                   # Python LSP -> provides pyright-langserver (for: (python +pyright))
-        clang-tools               # C/C++ LSP -> provides clangd (for: (cc +lsp))
-        nil                       # Nix LSP -> provides nil (for: (nix +lsp))
-        nixpkgs-fmt               # Nix code formatter
-        bash-language-server      # Shell script LSP -> provides bash-language-server (for: sh)
-        haskell-language-server   # Haskell LSP -> provides haskell-language-server-wrapper (for: (haskell +lsp))
-        texlab                    # LaTeX LSP -> provides texlab (for: latex)
-        lua-language-server       # Lua LSP -> provides lua-language-server (for: lua)
-        yaml-language-server      # YAML LSP -> provides yaml-language-server (for: yaml)
-        vscode-langservers-extracted # JSON LSP -> provides vscode-json-language-server (for: json)
+  programs.alacritty = {
+    enable = true;
+    settings.window.opacity = 0.88;
+  };
 
-        # --- Dependencies for vterm in Doom Emacs ---
-        cmake
-        gnumake
-        libtool
+  programs.doom-emacs = {
+    enable = true;
+    doomDir = ./config/doom;
+    doomLocalDir = "${config.xdg.dataHome}/nix-doom";
+    # Keep emacs binary available for services.emacs and emacsclient
+    provideEmacs = true;
+  };
 
-        # --- Applications ---
-        # google-chrome
-        spotify
+  home.packages = (with pkgs; [
+    # --- Doom Emacs Core & Search Tools ---
+    ripgrep                   # Fast text searching (used by Doom Vertico/Consult)
+    fd                        # Fast file finding (recommended for Doom Projectile/Vertico)
+    # emacs
+    gcc                       # Compiler for Tree-Sitter & Emacs native compilation
+    nodejs                    # Runtime required by npm-based language servers
 
-        texliveFull # Latex all included
+    # --- Language Servers (LSP) & Formatters for Doom Emacs ---
+    pyright                   # Python LSP -> provides pyright-langserver (for: (python +pyright))
+    clang-tools               # C/C++ LSP -> provides clangd (for: (cc +lsp))
+    nil                       # Nix LSP -> provides nil (for: (nix +lsp))
+    nixpkgs-fmt               # Nix code formatter
+    bash-language-server      # Shell script LSP -> provides bash-language-server (for: sh)
+    haskell-language-server   # Haskell LSP -> provides haskell-language-server-wrapper (for: (haskell +lsp))
+    texlab                    # LaTeX LSP -> provides texlab (for: latex)
+    lua-language-server       # Lua LSP -> provides lua-language-server (for: lua)
+    yaml-language-server      # YAML LSP -> provides yaml-language-server (for: yaml)
+    vscode-langservers-extracted # JSON LSP -> provides vscode-json-language-server (for: json)
 
-        # Linux sandbox helper used by Codex CLI.
-        bubblewrap
-    ]) ++ [
-      # OpenAI Codex CLI from the separately updated codex-cli-nix input.
-      inputs.codex-cli-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ];
+    # --- Dependencies for vterm in Doom Emacs ---
+    cmake
+    gnumake
+    libtool
+
+    # --- Applications ---
+    # google-chrome
+    spotify
+
+    texliveFull # Latex all included
+
+    # Linux sandbox helper used by Codex CLI.
+    bubblewrap
+  ]) ++ [
+    # OpenAI Codex CLI from the separately updated codex-cli-nix input.
+    inputs.codex-cli-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
     
-    programs.git = {
-        enable = true;
-        settings = {
-            user = {
-                name = "Aaro Karhu";
-                email = "aaro.karhu19@gmail.com";
-            };
-            init.defaultBranch = "main";
-        }; 
-    };
+  programs.git = {
+    enable = true;
+    settings = {
+      user = {
+        name = "Aaro Karhu";
+        email = "aaro.karhu19@gmail.com";
+      };
+      init.defaultBranch = "main";
+    }; 
+  };
 }
