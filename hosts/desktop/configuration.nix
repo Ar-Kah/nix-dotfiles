@@ -99,6 +99,10 @@
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
   services.nordvpn.enable = true;
+  users.groups.i2c = { };
+  services.udev.extraRules = ''
+    KERNEL=="i2c-[0-9]*", GROUP="i2c", MODE="0660"
+  '';
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.ramo = {
     isNormalUser = true;
