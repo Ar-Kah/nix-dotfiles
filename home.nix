@@ -93,10 +93,10 @@
         libtool
 
         # --- Applications ---
-        google-chrome
+        # google-chrome
         spotify
 
-        texliveFull
+        texliveFull # Latex all included
 
         # Linux sandbox helper used by Codex CLI.
         bubblewrap
