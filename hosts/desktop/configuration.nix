@@ -1,159 +1,48 @@
-{ config, lib, pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      ../../imports/printer.nix
-      ../../imports/input-method.nix
-    ];
-
-  # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-
-  boot.kernelParams = [
-    "acpi_backlight=native"
+  imports = [
+    ./hardware-configuration.nix
+    ../../imports/common.nix
+    ../../imports/printer.nix
+    ../../imports/input-method.nix
   ];
 
-  # Allow unfree packages (required for Steam, NVIDIA drivers, etc.)
-  nixpkgs.config.allowUnfree = true;
-  # Enable Zsh system-wide so it gets added to /etc/shells
-  programs.zsh.enable = true;
-  programs.steam = {
-    enable = true;
-    remotePlay.openFirewall = true;
-    dedicatedServer.openFirewall = true;
-  };
+  networking.hostName = "nixos-btw";
 
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
   };
+  programs.steam = {
+    remotePlay.openFirewall = true;
+    dedicatedServer.openFirewall = true;
+  };
 
   services.xserver.videoDrivers = [ "nvidia" ];
-
   hardware.nvidia = {
-    # Modesetting is required for GNOME / Wayland
     modesetting.enable = true;
-
-    # FIX FOR FREEZING ON WAKE:
-    # Enables systemd suspend/resume services to preserve VRAM across sleep cycles
     powerManagement.enable = true;
-
-    # Fine-grained power management (leave false unless you are on a laptop with hybrid graphics)
     powerManagement.finegrained = false;
-
-    # Use open source kernel module (set to true if you have GTX 16xx, RTX 20xx or newer)
     open = true;
-
     nvidiaSettings = true;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
 
   programs.nix-ld = {
-    enable = true;
     libraries = with pkgs; [
       stdenv.cc.cc.lib
       zlib
     ];
   };
 
-  networking.hostName = "nixos-btw"; # Define your hostname.
-
-  # Configure network connections interactively with nmcli or nmtui.
-  networking.networkmanager.enable = true;
-
-  # Set your time zone.
-  time.timeZone = "Asia/Hong_Kong";
-
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-  # Select internationalisation properties.
-  i18n.defaultLocale = "en_US.UTF-8";
-  console.keyMap = "fi";
-
-  # Enable the COSMIC login manager
-  services.displayManager.cosmic-greeter.enable = true;
-
-  # Enable the COSMIC desktop environment
-  services.desktopManager.cosmic.enable = true;
-
-  # Configure keymap in X11
-  services.xserver.xkb.layout = "fi";
-  # services.xserver.xkb.options = "eurosign:e,caps:escape";
-
-  # Enable CUPS to print documents.
-  services.printing.enable = true;
-
-  # Enable sound.
-  # services.pulseaudio.enable = true;
-  # OR
-  # services.pipewire = {
-  #   enable = true;
-  #   pulse.enable = true;
-  # };
-
-  # Enable touchpad support (enabled default in most desktopManager).
-  # services.libinput.enable = true;
   services.nordvpn.enable = true;
   users.groups.i2c = { };
   services.udev.extraRules = ''
     KERNEL=="i2c-[0-9]*", GROUP="i2c", MODE="0660"
   '';
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.ramo = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" "adbusers" "nordvpn" "i2c" ]; # Enable ‘sudo’ for the user.
-    shell = pkgs.zsh;
-    packages = with pkgs; [
-      tree
-    ];
-  };
-
-  nixpkgs.config.allowUnfreePredicate = pkg:
-  builtins.elem (pkgs.lib.getName pkg) [
-    "nordvpn-base"
-    "nordvpn-gui-base"
-  ];
-
-  programs.firefox.enable = true;
-
-  environment.systemPackages = with pkgs; [
-    vim
-    wget
-    git
-    alacritty # My terminal
-    zip
-    unzip
-    acpi
-    htop
-    fd
-    tlp
-    direnv # added for ein working with nix-shell
-    android-tools
-    cosmic-ext-applet-minimon # Cosmic applets
-    cosmic-ext-applet-external-monitor-brightness
-    discord
-  ];
-  fonts.packages = with pkgs; [
-    nerd-fonts.jetbrains-mono
-  ];
-  services.upower.enable = true;
-
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  users.users.ramo.extraGroups = [ "wheel" "adbusers" "nordvpn" "i2c" ];
+  environment.systemPackages = with pkgs; [ android-tools ];
 
   system.stateVersion = "26.05";
-  
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 30d";
-  };
-
-  nix.settings.auto-optimise-store = true;
-
 }
-
