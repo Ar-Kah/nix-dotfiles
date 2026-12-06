@@ -24,7 +24,8 @@
         ".config/doom".source = ./config/doom;
         ".local/bin".source = ./local/bin;
         ".config/htop".source = ./config/htop;
-        # NixOS's generic IBus autostart uses the XIM frontend. COSMIC needs
+
+        # Autostartup applications
         # IBus started with its Wayland frontend instead.
         ".config/autostart/ibus-daemon.desktop".text = ''
           [Desktop Entry]
@@ -32,6 +33,15 @@
           Type=Application
           Exec=ibus start --type=wayland
         '';
+
+        # Doom Emacs daemon startup
+        ".config/autostart/doom-emacs-daemon.desktop".text = ''
+          [Desktop Entry]
+          Name=Doom Emacs Daemon
+          Type=Application
+          Exec=${config.home.homeDirectory}/.config/emacs/bin/doom run --daemon
+        '';
+        
       }
       // (rimeFiles inputs.rime-cantonese)
       // (rimeFiles inputs.rime-loengfan)
