@@ -112,7 +112,7 @@
         bubblewrap
     ]) ++ [
       # OpenAI Codex CLI from the separately updated codex-cli-nix input.
-      inputs.codex-cli-nix.packages.${pkgs.system}.default
+      inputs.codex-cli-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
     
     programs.git = {
