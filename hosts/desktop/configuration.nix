@@ -102,7 +102,7 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.ramo = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "adbusers" "nordvpn" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [ "wheel" "adbusers" "nordvpn" "i2c" ]; # Enable ‘sudo’ for the user.
     shell = pkgs.zsh;
     packages = with pkgs; [
       tree
@@ -131,6 +131,7 @@
     direnv # added for ein working with nix-shell
     android-tools
     cosmic-ext-applet-minimon # Cosmic applets
+    cosmic-ext-applet-external-monitor-brightness
     discord
   ];
   fonts.packages = with pkgs; [
