@@ -97,7 +97,6 @@
     cosmic-ext-applet-minimon
     cosmic-ext-applet-external-monitor-brightness
     discord
-    codex
     # Standalone Lua packages (kept without AwesomeWM)
     lua
     luarocks

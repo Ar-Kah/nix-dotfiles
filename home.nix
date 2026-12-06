@@ -101,8 +101,8 @@
         # Linux sandbox helper used by Codex CLI.
         bubblewrap
     ]) ++ [
-      # OpenAI Codex CLI from the pinned Nixpkgs revision.
-      pkgs.codex
+      # OpenAI Codex CLI from the separately updated codex-cli-nix input.
+      inputs.codex-cli-nix.packages.${pkgs.system}.default
     ];
     
     programs.git = {
