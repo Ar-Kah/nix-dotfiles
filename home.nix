@@ -85,6 +85,10 @@
     gcc                       # Compiler for Tree-Sitter & Emacs native compilation
     nodejs                    # Runtime required by npm-based language servers
     pandoc                    # Markdown compiler used by Doom's markdown-preview
+    glslang                   # GLSL validator used by Doom's cc module
+    pipenv                    # Python environment manager used by Doom's python module
+    python3Packages.nose      # Test runner used by Doom's python module
+    symbola                   # Fallback font for glyphs not covered by active fonts
 
     # --- Language Servers (LSP) & Formatters for Doom Emacs ---
     pyright                   # Python LSP -> provides pyright-langserver (for: (python +pyright))
