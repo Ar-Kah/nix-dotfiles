@@ -47,7 +47,6 @@
     cosmic-ext-applet-minimon
     cosmic-ext-applet-external-monitor-brightness
     discord
-    markdown
     nixfmt
     glsl
     shellcheck
