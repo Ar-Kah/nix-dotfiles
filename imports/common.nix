@@ -47,6 +47,10 @@
     cosmic-ext-applet-minimon
     cosmic-ext-applet-external-monitor-brightness
     discord
+    markdown
+    nixfmt
+    glsl
+    shellcheck
   ];
 
   fonts.packages = with pkgs; [ nerd-fonts.jetbrains-mono ];
