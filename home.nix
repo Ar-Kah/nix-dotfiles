@@ -84,6 +84,7 @@
     # emacs
     gcc                       # Compiler for Tree-Sitter & Emacs native compilation
     nodejs                    # Runtime required by npm-based language servers
+    pandoc                    # Markdown compiler used by Doom's markdown-preview
 
     # --- Language Servers (LSP) & Formatters for Doom Emacs ---
     pyright                   # Python LSP -> provides pyright-langserver (for: (python +pyright))
