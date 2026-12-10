@@ -42,7 +42,9 @@
     KERNEL=="i2c-[0-9]*", GROUP="i2c", MODE="0660"
   '';
   users.users.ramo.extraGroups = [ "wheel" "adbusers" "nordvpn" "i2c" ];
-  environment.systemPackages = with pkgs; [ android-tools ];
+
+  # Android-tools is used for graphineos flashing
+  # environment.systemPackages = with pkgs; [ android-tools ];
 
   system.stateVersion = "26.05";
 }

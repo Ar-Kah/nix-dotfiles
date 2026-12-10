@@ -69,10 +69,23 @@
     settings.window.opacity = 0.88;
   };
 
+  # Open the Doom Emacs desktop launcher in COSMIC Terminal and attach to the
+  # daemon started at login.
+  xdg.desktopEntries.doom-emacs = {
+    name = "Doom Emacs";
+    comment = "Doom Emacs in a terminal";
+    exec = "cosmic-term -e emacsclient -t";
+    terminal = false;
+    type = "Application";
+    categories = [ "Utility" "TextEditor" ];
+  };
+
   programs.doom-emacs = {
     enable = true;
     doomDir = ./config/doom;
     doomLocalDir = "${config.xdg.dataHome}/nix-doom";
+    # `:os tty` needs kkp; make it explicit in Unstraightened's Nix package set.
+    extraPackages = epkgs: [ epkgs.kkp ];
     # Keep emacs binary available for services.emacs and emacsclient
     provideEmacs = true;
   };

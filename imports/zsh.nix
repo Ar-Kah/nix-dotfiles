@@ -34,6 +34,7 @@
       edit = "sudo -e";
       update-laptop = "sudo nixos-rebuild switch --flake /home/ramo/nixos-dotfiles#laptop";
       update-desktop = "sudo nixos-rebuild switch --flake /home/ramo/nixos-dotfiles#desktop";
+      sync-nixos = "cd /home/ramo/nixos-dotfiles && git pull";
       btw = "echo I use nixos btw";
     };
 
