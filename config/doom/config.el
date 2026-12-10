@@ -34,6 +34,10 @@
 ;; `load-theme' function. This is the default:
 (setq doom-theme 'doom-one)
 
+;; TTY selections need a visible background while the rest of the frame stays
+;; transparent. Use a blue-gray highlight that contrasts with Doom One.
+(defconst my/doom-tty-highlight-background "#3e4451")
+
 ;; Keep Doom's foreground colors, but let terminal frames use the terminal's
 ;; own background (including its transparency/opacity setting).
 (defun my/doom-tty-inherit-terminal-background (&optional frame)
@@ -44,7 +48,18 @@
         ;; Preserve ANSI colors used by `term' and `vterm' buffers.
         (unless (string-match-p "\\`\\(?:term-color-\\|vterm-color-\\|ansi-color-\\)"
                                 (symbol-name face))
-          (set-face-background face "unspecified-bg" frame))))))
+          (set-face-background face "unspecified-bg" frame)))
+      ;; Restore backgrounds for the active selection and completion candidate.
+      (dolist (face '(region vertico-current))
+        (when (facep face)
+          (set-face-attribute face frame
+                              :foreground "#ffffff"
+                              :background my/doom-tty-highlight-background)))
+      ;; Extend the selected completion background through the rest of its row.
+      (when (facep 'vertico-current)
+        (set-face-attribute 'vertico-current frame
+                            :weight 'bold
+                            :extend t)))))
 
 (add-hook 'window-setup-hook #'my/doom-tty-inherit-terminal-background)
 (add-hook 'after-make-frame-functions #'my/doom-tty-inherit-terminal-background)
@@ -168,7 +183,10 @@ of the cursor"
   (set-face-attribute 'default nil :height 120))
 
 (after! vertico
-  (setq vertico-count 13))  ;; shorter minibuffer list
+  (setq vertico-count 13)
+  ;; Vertico may define its face after terminal frames have been created.
+  (dolist (frame (frame-list))
+    (my/doom-tty-inherit-terminal-background frame)))
 
 (setq scroll-margin 7)
 
