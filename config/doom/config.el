@@ -34,6 +34,22 @@
 ;; `load-theme' function. This is the default:
 (setq doom-theme 'doom-one)
 
+;; Keep Doom's foreground colors, but let terminal frames use the terminal's
+;; own background (including its transparency/opacity setting).
+(defun my/doom-tty-inherit-terminal-background (&optional frame)
+  "Clear theme face backgrounds on terminal FRAMEs."
+  (let ((frame (or frame (selected-frame))))
+    (unless (display-graphic-p frame)
+      (dolist (face (face-list))
+        ;; Preserve ANSI colors used by `term' and `vterm' buffers.
+        (unless (string-match-p "\\`\\(?:term-color-\\|vterm-color-\\|ansi-color-\\)"
+                                (symbol-name face))
+          (set-face-background face "unspecified-bg" frame))))))
+
+(add-hook 'window-setup-hook #'my/doom-tty-inherit-terminal-background)
+(add-hook 'after-make-frame-functions #'my/doom-tty-inherit-terminal-background)
+(add-hook 'doom-load-theme-hook #'my/doom-tty-inherit-terminal-background)
+
 ;; This determines the style of line numbers in effect. If set to `nil', line
 ;; numbers are disabled. For relative line numbers, set this to `relative'.
 (setq display-line-numbers-type 'relative)
