@@ -208,4 +208,4 @@ of the cursor"
 
 (remove-hook! 'doom-first-input-hook #'evil-snipe-mode)
 
-(setq xterm-mouse-mode t)
+(add-hook 'tty-setup-hook (lambda () (xterm-mouse-mode 1)))
