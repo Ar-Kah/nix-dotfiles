@@ -75,6 +75,7 @@
     name = "Doom Emacs";
     comment = "Doom Emacs in a terminal";
     exec = "cosmic-term -e emacsclient -t";
+    icon="emacs";
     terminal = false;
     type = "Application";
     categories = [ "Utility" "TextEditor" ];
