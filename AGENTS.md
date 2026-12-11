@@ -1,5 +1,7 @@
 # Instructions for Codex in this NixOS configuration repository
 
+At the start of work in this repository, read `README.md` for the current architecture and setup overview. Treat the Nix files as the source of truth if the overview and configuration differ.
+
 ## Repository structure
 
 - This is a Flake-based NixOS configuration with two system outputs: `laptop` and `desktop`.

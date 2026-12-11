@@ -113,7 +113,11 @@
 
        :os
        (:if (featurep :system 'macos) macos)  ; improve compatibility with macOS
+<<<<<<< Updated upstream
        (tty +osc)               ; improve the terminal Emacs experience
+=======
+       tty               ; improve the terminal Emacs experience
+>>>>>>> Stashed changes
 
        :lang
        ;;agda              ; types of types of types of types...
