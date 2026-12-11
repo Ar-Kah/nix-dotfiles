@@ -206,6 +206,9 @@ of the cursor"
 (setq auto-save-default t) ;; enable autosave
 (setq auto-save-timeout 10) ;; change the default of 30sec => 10sec
 
+;; Fixed bug in magit where you could not stage because of
+;; evil snipe overriding the keybinding
 (remove-hook! 'doom-first-input-hook #'evil-snipe-mode)
 
+;; automatically enable xterm-mouse-mode in all buffers
 (add-hook 'tty-setup-hook (lambda () (xterm-mouse-mode 1)))
