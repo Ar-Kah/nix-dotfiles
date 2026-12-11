@@ -34,6 +34,12 @@
 ;; `load-theme' function. This is the default:
 (setq doom-theme 'doom-one)
 
+;; Doom's :os tty module includes the xclip Emacs package. Prefer the native
+;; Wayland clipboard tools over xclip, which may not see Wayland selections
+;; through XWayland (e.g. in COSMIC).
+(after! xclip
+  (setq xclip-method 'wl-copy))
+
 ;; TTY selections need a visible background while the rest of the frame stays
 ;; transparent. Use a blue-gray highlight that contrasts with Doom One.
 (defconst my/doom-tty-highlight-background "#3e4451")
