@@ -37,9 +37,9 @@
       # Doom Emacs daemon startup
       ".config/autostart/doom-emacs-daemon.desktop".text = ''
         [Desktop Entry]
-          Name=Doom Emacs Daemon
+          Name=Emacs daemon
           Type=Application
-          Exec=${config.home.homeDirectory}/.config/emacs/bin/doom run --daemon
+          Exec=emacs --daemon
       '';
         
     }
