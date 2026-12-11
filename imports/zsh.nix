@@ -26,6 +26,14 @@
 
         # Source user p10k config directly from your dotfiles
         source ${./p10k.zsh}
+
+        # Disable the standard CSI and SS3 arrow key sequences in every ZLE map.
+        for keymap in emacs viins vicmd; do
+          for key in $'\e[A' $'\e[B' $'\e[C' $'\e[D' \
+                     $'\eOA' $'\eOB' $'\eOC' $'\eOD'; do
+            bindkey -M "$keymap" -r "$key" 2>/dev/null
+          done
+        done
       ''
     ];
 
