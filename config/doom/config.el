@@ -46,8 +46,10 @@
     (unless (display-graphic-p frame)
       (dolist (face (face-list))
         ;; Preserve ANSI colors used by `term' and `vterm' buffers.
-        (unless (string-match-p "\\`\\(?:term-color-\\|vterm-color-\\|ansi-color-\\)"
-                                (symbol-name face))
+        ;; Keep Doom's mode-line backgrounds so they separate windows in TTYs.
+        (unless (or (memq face '(mode-line mode-line-inactive))
+                    (string-match-p "\\`\\(?:term-color-\\|vterm-color-\\|ansi-color-\\)"
+                                    (symbol-name face)))
           (set-face-background face "unspecified-bg" frame)))
       ;; Restore backgrounds for the active selection and completion candidate.
       (dolist (face '(region vertico-current))
@@ -64,6 +66,10 @@
 (add-hook 'window-setup-hook #'my/doom-tty-inherit-terminal-background)
 (add-hook 'after-make-frame-functions #'my/doom-tty-inherit-terminal-background)
 (add-hook 'doom-load-theme-hook #'my/doom-tty-inherit-terminal-background)
+
+;; Doom hides mode lines in popup windows by default. Keep them visible so
+;; popup windows have the same colored boundary as other windows.
+(remove-hook '+popup-buffer-mode-hook #'+popup-set-modeline-on-enable-h)
 
 ;; This determines the style of line numbers in effect. If set to `nil', line
 ;; numbers are disabled. For relative line numbers, set this to `relative'.
