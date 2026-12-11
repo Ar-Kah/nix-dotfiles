@@ -52,3 +52,4 @@
 ;; ...Or *all* packages (NOT RECOMMENDED; will likely break things)
 ;; (unpin! t)
 (package! drag-stuff) ;; Package to move stuff arround
+(package! xclip) ;; Bridge Emacs' kill ring to the system clipboard in TTY frames

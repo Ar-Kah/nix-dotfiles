@@ -34,6 +34,12 @@
 ;; `load-theme' function. This is the default:
 (setq doom-theme 'doom-one)
 
+;; Emacs' native clipboard support is unavailable in terminal frames. Use the
+;; xclip executable from Home Manager for clipboard reads and writes instead.
+(use-package! xclip
+  :config
+  (xclip-mode 1))
+
 ;; TTY selections need a visible background while the rest of the frame stays
 ;; transparent. Use a blue-gray highlight that contrasts with Doom One.
 (defconst my/doom-tty-highlight-background "#3e4451")
