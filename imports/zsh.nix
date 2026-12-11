@@ -26,6 +26,13 @@
 
         # Source user p10k config directly from your dotfiles
         source ${./p10k.zsh}
+
+        # Disable arrow keys in the zsh shell
+        bindkey "${terminfo[kcuu1]}" undefined-key # Up arrow
+        bindkey "${terminfo[kcud1]}" undefined-key # Down arrow
+        bindkey "${terminfo[kcub1]}" undefined-key # Left arrow
+        bindkey "${terminfo[kcuf1]}" undefined-key # Right arrow
+
       ''
     ];
 
