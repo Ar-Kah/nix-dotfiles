@@ -8,7 +8,7 @@
     ../../imports/input-method.nix
   ];
 
-  networking.hostName = "nixos-btw";
+  networking.hostName = "nixos-laptop";
 
   boot.kernelParams = [ "acpi_backlight=native" ];
   services.system76-scheduler.enable = true;

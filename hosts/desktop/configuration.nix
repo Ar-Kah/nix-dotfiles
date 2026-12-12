@@ -8,7 +8,7 @@
     ../../imports/input-method.nix
   ];
 
-  networking.hostName = "nixos-btw";
+  networking.hostName = "nixos-desktop";
 
   hardware.graphics = {
     enable = true;
