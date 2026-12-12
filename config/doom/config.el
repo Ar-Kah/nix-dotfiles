@@ -34,8 +34,7 @@
 ;; `load-theme' function. This is the default:
 (setq doom-theme 'doom-one)
 
-;; TTY selections need a visible background while the rest of the frame stays
-;; transparent. Use a blue-gray highlight that contrasts with Doom One.
+;; Use the same visible selection background on graphical and terminal frames.
 (defconst my/doom-tty-highlight-background "#3e4451")
 
 ;; Keep Doom's foreground colors, but let terminal frames use the terminal's
@@ -52,7 +51,7 @@
                                     (symbol-name face)))
           (set-face-background face "unspecified-bg" frame)))
       ;; Restore backgrounds for the active selection and completion candidate.
-      (dolist (face '(region vertico-current))
+      (dolist (face '(vertico-current))
         (when (facep face)
           (set-face-attribute face frame
                               :foreground "#ffffff"
@@ -63,9 +62,20 @@
                             :weight 'bold
                             :extend t)))))
 
+(defun my/doom-set-region-highlight (&optional frame)
+  "Set a visible selection background on FRAME, including vterm buffers."
+  (let ((frame (or frame (selected-frame))))
+    (set-face-attribute 'region frame
+                        :foreground "#ffffff"
+                        :background my/doom-tty-highlight-background
+                        :extend t)))
+
 (add-hook 'window-setup-hook #'my/doom-tty-inherit-terminal-background)
 (add-hook 'after-make-frame-functions #'my/doom-tty-inherit-terminal-background)
 (add-hook 'doom-load-theme-hook #'my/doom-tty-inherit-terminal-background)
+(add-hook 'window-setup-hook #'my/doom-set-region-highlight)
+(add-hook 'after-make-frame-functions #'my/doom-set-region-highlight)
+(add-hook 'doom-load-theme-hook #'my/doom-set-region-highlight)
 
 ;; Doom hides mode lines in popup windows by default. Keep them visible so
 ;; popup windows have the same colored boundary as other windows.
@@ -192,7 +202,8 @@ of the cursor"
   (setq vertico-count 13)
   ;; Vertico may define its face after terminal frames have been created.
   (dolist (frame (frame-list))
-    (my/doom-tty-inherit-terminal-background frame)))
+    (my/doom-tty-inherit-terminal-background frame)
+    (my/doom-set-region-highlight frame)))
 
 (setq scroll-margin 7)
 
