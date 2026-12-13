@@ -29,8 +29,6 @@
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
 
-  programs.gamescope.enable = true;
-
   programs.nix-ld = {
     libraries = with pkgs; [
       stdenv.cc.cc.lib
