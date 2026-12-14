@@ -34,6 +34,11 @@
 ;; `load-theme' function. This is the default:
 (setq doom-theme 'doom-one)
 
+(add-hook 'doom-load-theme-hook
+          (lambda ()
+            (when (not (display-graphic-p))
+              (set-face-background 'default "unspecified-bg"))))
+
 ;; This determines the style of line numbers in effect. If set to `nil', line
 ;; numbers are disabled. For relative line numbers, set this to `relative'.
 (setq display-line-numbers-type 'relative)
