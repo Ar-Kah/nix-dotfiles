@@ -152,11 +152,7 @@ of the cursor"
   (set-face-attribute 'default nil :height 120))
 
 (after! vertico
-  (setq vertico-count 13)
-  ;; Vertico may define its face after terminal frames have been created.
-  (dolist (frame (frame-list))
-    (my/doom-tty-inherit-terminal-background frame)
-    (my/doom-set-region-highlight frame)))
+  (setq vertico-count 13))
 
 (setq scroll-margin 7)
 
