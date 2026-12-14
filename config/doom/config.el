@@ -34,53 +34,6 @@
 ;; `load-theme' function. This is the default:
 (setq doom-theme 'doom-one)
 
-;; Use the same visible selection background on graphical and terminal frames.
-(defconst my/doom-tty-highlight-background "#3e4451")
-
-;; Keep Doom's foreground colors, but let terminal frames use the terminal's
-;; own background (including its transparency/opacity setting).
-(defun my/doom-tty-inherit-terminal-background (&optional frame)
-  "Clear theme face backgrounds on terminal FRAMEs."
-  (let ((frame (or frame (selected-frame))))
-    (unless (display-graphic-p frame)
-      (dolist (face (face-list))
-        ;; Preserve ANSI colors used by `term' and `vterm' buffers.
-        ;; Keep Doom's mode-line backgrounds so they separate windows in TTYs.
-        (unless (or (memq face '(mode-line mode-line-inactive))
-                    (string-match-p "\\`\\(?:term-color-\\|vterm-color-\\|ansi-color-\\)"
-                                    (symbol-name face)))
-          (set-face-background face "unspecified-bg" frame)))
-      ;; Restore backgrounds for the active selection and completion candidate.
-      (dolist (face '(vertico-current))
-        (when (facep face)
-          (set-face-attribute face frame
-                              :foreground "#ffffff"
-                              :background my/doom-tty-highlight-background)))
-      ;; Extend the selected completion background through the rest of its row.
-      (when (facep 'vertico-current)
-        (set-face-attribute 'vertico-current frame
-                            :weight 'bold
-                            :extend t)))))
-
-(defun my/doom-set-region-highlight (&optional frame)
-  "Set a visible selection background on FRAME, including vterm buffers."
-  (let ((frame (or frame (selected-frame))))
-    (set-face-attribute 'region frame
-                        :foreground "#ffffff"
-                        :background my/doom-tty-highlight-background
-                        :extend t)))
-
-(add-hook 'window-setup-hook #'my/doom-tty-inherit-terminal-background)
-(add-hook 'after-make-frame-functions #'my/doom-tty-inherit-terminal-background)
-(add-hook 'doom-load-theme-hook #'my/doom-tty-inherit-terminal-background)
-(add-hook 'window-setup-hook #'my/doom-set-region-highlight)
-(add-hook 'after-make-frame-functions #'my/doom-set-region-highlight)
-(add-hook 'doom-load-theme-hook #'my/doom-set-region-highlight)
-
-;; Doom hides mode lines in popup windows by default. Keep them visible so
-;; popup windows have the same colored boundary as other windows.
-(remove-hook '+popup-buffer-mode-hook #'+popup-set-modeline-on-enable-h)
-
 ;; This determines the style of line numbers in effect. If set to `nil', line
 ;; numbers are disabled. For relative line numbers, set this to `relative'.
 (setq display-line-numbers-type 'relative)
