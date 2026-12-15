@@ -43,7 +43,7 @@
       update-laptop = "sudo nixos-rebuild switch --flake /home/ramo/nixos-dotfiles#laptop";
       update-desktop = "sudo nixos-rebuild switch --flake /home/ramo/nixos-dotfiles#desktop";
       sync-nixos = "cd /home/ramo/nixos-dotfiles && git pull";
-      restart-doom-daemon = "emacsclient -e '(kill-emacs)' && emacs --daemon"
+      restart-doom-daemon = "emacsclient -e '(kill-emacs)' && emacs --daemon";
       btw = "echo I use nixos btw";
     };
 
