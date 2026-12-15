@@ -25,15 +25,6 @@
       ".local/bin".source = ./local/bin;
       ".config/htop".source = ./config/htop;
 
-      # Autostartup applications
-      # IBus started with its Wayland frontend instead.
-      ".config/autostart/ibus-daemon.desktop".text = ''
-        [Desktop Entry]
-          Name=IBus Wayland
-          Type=Application
-          Exec=ibus start --type=wayland
-      '';
-
       # Doom Emacs daemon startup
       ".config/autostart/doom-emacs-daemon.desktop".text = ''
         [Desktop Entry]
