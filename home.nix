@@ -82,6 +82,12 @@
     provideEmacs = true;
   };
 
+  programs.direnv = {
+    enable = true;
+    enableZshIntegration = true;
+    nix-direnv.enable = true;
+  };
+
   home.packages = (with pkgs; [
     # --- Doom Emacs Core & Search Tools ---
     ripgrep                   # Fast text searching (used by Doom Vertico/Consult)
