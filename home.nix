@@ -111,6 +111,8 @@
     lua-language-server       # Lua LSP -> provides lua-language-server (for: lua)
     yaml-language-server      # YAML LSP -> provides yaml-language-server (for: yaml)
     vscode-langservers-extracted # JSON LSP -> provides vscode-json-language-server (for: json)
+    nixd
+    nixfmt-rfc-style # optional, for formatting
 
     # --- Dependencies for vterm in Doom Emacs ---
     cmake
